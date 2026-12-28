@@ -7,6 +7,7 @@ Press **Ctrl+F** to find a word. Examples refer to our virtual EUR/USD wallet.
 | Term | Plain meaning |
 |---|---|
 | .gitignore | Rules telling Git which untracked files to leave out, such as local datasets. |
+| Ablation test | Remove one input and repeat the experiment to see what changes. |
 | Ablation | Repeat a test with one piece removed to see what changes. |
 | Allocation cap | Maximum share of account value permitted for a purchase. |
 | Allocation | Share of the account invested in an asset. |
@@ -14,6 +15,7 @@ Press **Ctrl+F** to find a word. Examples refer to our virtual EUR/USD wallet.
 | Arithmetic mean | Sum of the observations divided by their count. |
 | Assertion | A statement of what must be true. A failed assertion fails the test. |
 | Asset | Something of value you own, such as euros. |
+| Average win / loss | Mean dollar gain among winners or mean dollar loss among losers, calculated separately. |
 | Backtest | Replay past prices to see what a set of rules would have done. |
 | Balance | An amount held in an account. Check whether a report means cash or total equity. |
 | Base currency | First currency in a pair. Here it is EUR. |
@@ -22,6 +24,7 @@ Press **Ctrl+F** to find a word. Examples refer to our virtual EUR/USD wallet.
 | Bearish / bullish | Expecting a price to fall / rise. |
 | Benchmark | A reference for comparison, such as buying once and holding. |
 | Binding constraint | The limit that gives the smallest permitted investment. |
+| Breakeven | A completed trade with zero net gain or loss after costs. |
 | Budget breach | A realized loss larger than the planned allowance. |
 | BUY | Exchange some USD for EUR. |
 | Capital | Money available to start or run the strategy. |
@@ -31,6 +34,7 @@ Press **Ctrl+F** to find a word. Examples refer to our virtual EUR/USD wallet.
 | CLI | Command-line interface. You choose an action by typing a command and options. |
 | Configuration / TOML | Settings stored separately from code. TOML groups named values into sections. |
 | CSV | A table stored as text with comma-separated columns. |
+| Cumulative return | Total percentage change over the whole run, without converting to a yearly rate. |
 | Data leakage | Using information that should have been unavailable, such as tomorrow's rate in today's decision. |
 | Data pipeline | The ordered steps that take downloaded files to tables we can use. |
 | Data provenance | The record of where data came from and how it was prepared. |
@@ -48,6 +52,7 @@ Press **Ctrl+F** to find a word. Examples refer to our virtual EUR/USD wallet.
 | Effective rate | Conversion rate after the simulated spread and slippage. |
 | Entry / exit | Opening / closing a position. |
 | Equal weighting | Each factor contributes one vote at most. |
+| Equity curve | A line showing the changing value of the account over time. |
 | Equity | Cash plus the current dollar value of euros held. |
 | EUR/USD | US dollars per euro. A rising number means each euro buys more dollars. |
 | Exception / ValueError | An error that interrupts normal processing. ValueError flags an unacceptable value. |
@@ -100,6 +105,7 @@ Press **Ctrl+F** to find a word. Examples refer to our virtual EUR/USD wallet.
 | Pandas / DataFrame | Pandas works with tables. A DataFrame is its spreadsheet-like table of rows and columns. |
 | Parameter / threshold | A parameter is an adjustable setting. A threshold is a cutoff such as the 80% entry vote. |
 | Partition / split | A separate slice of history assigned a specific purpose. |
+| Passive allocation | Buy a fixed starting share of the account once and hold it until the scheduled sale. |
 | Peak equity | Highest observed account value so far, including starting money. |
 | Pending order | A request waiting for the next supplied price. Only one can wait at a time. |
 | Percentage point | The difference between percentages. Going from 2% to 5% is a rise of three percentage points. |
@@ -117,6 +123,7 @@ Press **Ctrl+F** to find a word. Examples refer to our virtual EUR/USD wallet.
 | Raw / processed data | Raw files preserve the download. Processed files contain the selected, checked rows. |
 | README / Markdown | The README is the starting guide. Markdown is the plain-text format used for these .md pages. |
 | Realized / unrealized | A gain or loss locked in by selling / still changing while held. |
+| Reconciliation | Checking that different ways of computing the same balance agree. |
 | Reference rate | Published benchmark used before our simulated costs. |
 | Repository (repo) | The project folder and its tracked history. The root is its top folder. |
 | Reproducibility | Getting the same output again with the same input, settings and code. |
@@ -127,6 +134,7 @@ Press **Ctrl+F** to find a word. Examples refer to our virtual EUR/USD wallet.
 | Scheduled exit | A sale planned in advance to finish a simulation with no open position. |
 | Score | Count of passing votes. Four out of five is not a probability of profit. |
 | SELL | Exchange all held euros back into dollars. |
+| Sensitivity analysis | Change an assumption, such as trading cost or vote cutoff, and check how results change. |
 | SHA-256 | The method used to produce the recorded file fingerprints. |
 | Short selling | Selling borrowed assets in anticipation of a fall. Our wallet cannot sell euros it does not own. |
 | Signal date / fill date | The day an order was requested and the later day money changed hands. |
@@ -141,6 +149,7 @@ Press **Ctrl+F** to find a word. Examples refer to our virtual EUR/USD wallet.
 | Stop-loss | A condition that triggers an exit request. The eventual price can differ. |
 | Stress test | Repeat an example under tougher assumptions. We test doubling costs from 3 to 6 basis points per side. |
 | Synthetic data / fixture | Synthetic prices are invented. A fixture supplies a repeatable starting point for a test. |
+| Target gap | Actual return minus the target, expressed in percentage points. |
 | Terminal / PowerShell | The terminal is the window for commands. PowerShell interprets what you type. |
 | Time series | Observations in chronological order. Changing their order changes what counts as the past. |
 | Trade ID | Number connecting the entry and exit of one trade within a run. |
@@ -154,6 +163,7 @@ Press **Ctrl+F** to find a word. Examples refer to our virtual EUR/USD wallet.
 | Validation (settings) | Checking inputs before using them. For example, exit votes must be below entry votes. |
 | Validation data | The 256 observations from 2024 reserved for checking the developed strategy. |
 | Variance | Average squared distance from the mean when describing the entire window. |
+| Variant | A version of an experiment with a specified change to the original setup. |
 | Version pinning | Recording exact library versions in requirements.txt so others can install the same versions. |
 | Virtual environment (.venv) | A separate place for this project's Python tools and libraries. |
 | Virtual wallet | A simulated account that stores USD cash and EUR holdings without moving real money. |

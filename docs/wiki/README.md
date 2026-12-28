@@ -11,10 +11,11 @@ Start with the phase you are working on. Open the [A–Z glossary](glossary.md) 
 | [2 · Virtual wallet](trade.md) | Why did a $100 opportunity earn $99.28? | Follow the receipt, then replay all three outcomes |
 | [3 · Five-factor decisions](decisions.md) | Why can one price lead to BUY or HOLD? | Reproduce a score and explain January 29, 2021 |
 | [4 · Risk and historical replay](testing.md) | How can a $50 budget be exceeded? | Trace the first trade and the worst loss |
+| [5 · Performance and factor analysis](reporting.md) | Which votes helped and how can we tell? | Compare December 2022 with its target and test a missing vote |
 
 ## Preview of later phases
 
-Phase 5 will compare the strategy with alternatives and produce a monthly report. Phase 6 will evaluate the frozen candidate on validation data.
+Phase 6 will evaluate the frozen candidate on validation data.
 
 ## How to keep the wiki current
 

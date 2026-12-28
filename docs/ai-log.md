@@ -8,3 +8,4 @@
 | 2026-12-28 | Virtual wallet | Implemented delayed orders, cost accounting and demo | 16 wallet cases, 42 total tests passed | Manual orders only | Keep risk enforcement for phase 4 |
 | 2026-12-28 | Decisions | Implemented votes and signal explanations | Hand example, future changes, all scores and independent development comparison passed | Signals alone cannot establish profitability | Leave execution to Phase 4 |
 | 2026-12-28 | Risk and replay | Added sizing, stops, permanent halt and ledger | 73 tests passed including raw quote and repeatability checks | Two exits exceeded the budget because fills were delayed | Preserve both losses and document the gaps |
+| 2026-12-28 | Performance reports | Implemented exports, charts and factor comparisons | 84 tests passed. Baseline matched the saved ledger | Four factor effects reversed across thresholds | Report both conventions and trade counts |

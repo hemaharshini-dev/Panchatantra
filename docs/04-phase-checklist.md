@@ -1,6 +1,6 @@
 # Panchatantra build checklist
 
-Start at phase 0. Check off an item only when its evidence exists. Phase 0 passed 15 tests and dependency checks. See the [setup instructions and time reserve](../README.md). Rehearsal timing remains part of phase 7. Phase 1 verified 1,412 ECB observations and passed all 26 tests. Phase 2 passed 16 wallet cases and all 42 tests overall. Phase 3 verified 3,850 development votes and passed all 63 tests. Phase 4 passed 73 tests. The development replay lost $45.65 after costs. Validation and final performance remain untested.
+Start at phase 0. Check off an item only when its evidence exists. Phase 0 passed 15 tests and dependency checks. See the [setup instructions and time reserve](../README.md). Rehearsal timing remains part of phase 7. Phase 1 verified 1,412 ECB observations and passed all 26 tests. Phase 2 passed 16 wallet cases and all 42 tests overall. Phase 3 verified 3,850 development votes and passed all 63 tests. Phase 4 passed 73 tests. The development replay lost $45.65 after costs. Phase 5 compared 15 variants and passed 84 tests. Validation and final performance remain untested.
 
 Read [the requirements](01-problem-understanding.md), use [the formulas](02-system-plan.md) as the single source for trading rules and follow [the evaluation protocol](03-build-and-validation.md) for dates and output definitions.
 
@@ -74,14 +74,14 @@ Needs phases 1–3 for historical replay. Deliver risk.py and backtest.py.
 
 ## Phase 5 · Produce evidence on development data
 
-- [ ] Update the [phase wiki](wiki/README.md) and glossary for performance reports. Verify the example against the implementation.
+- [x] Update the [phase wiki](wiki/README.md) and glossary for performance reports. Verify the example against the implementation.
 
 Needs phase 4. Deliver report.py and separate output directories per run and variant.
 
-- [ ] Generate the four CSVs and report specified in [the evaluation protocol](03-build-and-validation.md). Include the account value and drawdown charts. Use the same daily equity series for charts and calculations.
-- [ ] Reconcile final cash minus starting capital with summed monthly dollar profits and closed trade profits to one cent. Include unrealized changes in month-end values. Count a zero-profit trade as closed but not won.
-- [ ] Run cash, both passive allocations, doubled costs and each factor removal with both threshold conventions. Check that removing a vote really removes its influence. Include trade counts beside return differences.
-- [ ] Test empty trade lists, no losses, a losing month, a month with no orders and a month meeting the target exactly. Report undefined metrics as N/A.
+- [x] Generate the four CSVs and report specified in [the evaluation protocol](03-build-and-validation.md). Include the account value and drawdown charts. Use the same daily equity series for charts and calculations.
+- [x] Reconcile final cash minus starting capital with summed monthly dollar profits and closed trade profits to one cent. Include unrealized changes in month-end values. Count a zero-profit trade as closed but not won.
+- [x] Run cash, both passive allocations, doubled costs and each factor removal with both threshold conventions. Check that removing a vote really removes its influence. Include trade counts beside return differences.
+- [x] Test empty trade lists, no losses, a losing month, a month with no orders and a month meeting the target exactly. Report undefined metrics as N/A.
 
 **Proceed when** a reader can trace a monthly figure to daily balances and a trade to its original votes. If reports disagree, return to phase 2 or 4. Never patch the totals manually.
 
