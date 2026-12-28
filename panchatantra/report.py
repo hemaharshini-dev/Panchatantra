@@ -1,4 +1,4 @@
-"""Development evidence from the same wallet, quotes and fill timing for every run."""
+"""Compare strategies with the same wallet, quotes and fill timing within each split."""
 
 import csv
 import json
@@ -83,6 +83,7 @@ def summary(name, result, months):
                 trades=len(pnls), wins=len(wins), win_rate=len(wins)/len(pnls) if pnls else None,
                 best=max(pnls, default=None), worst=min(pnls, default=None),
                 avg_win=mean(wins) if wins else None, avg_loss=mean(losses) if losses else None,
+                invested_days=sum(d.balance.units > 0 for d in days),
                 exposure=mean(d.balance.units*d.balance.reference/d.balance.equity for d in days),
                 drawdown=days[low].drawdown, peak=high.balance.day, trough=days[low].balance.day,
                 breaches=sum(t.excess_loss > 1e-8 for t in w.trades),
@@ -185,15 +186,16 @@ def fmt(value, spec=".2f"):
     return "N/A" if value is None else format(value, spec)
 
 
-def markdown(summaries, effects, months, result, config):
+def markdown(summaries, effects, months, result, config, split):
     s = summaries[0]
     w = result.wallet
     lines = [
-        "# EUR/USD · Development report",
+        f"# EUR/USD · {split.title()} report",
         f"{result.days[0].balance.day} to {result.days[-1].balance.day} · "
         f"{len(result.days)} published quotes · USD · simulated ECB reference fills",
         f"**{s['net_return']:+.3%} cumulative return.** Starting capital {w.initial:,.2f}, "
         f"closing cash {w.cash:,.2f}. Net P&L {s['pnl']:+.2f} includes {w.costs:.2f} in costs.",
+        f"EUR held at {s['invested_days']} of {len(result.days)} daily marks. "
         f"{s['wins']} winners in {s['trades']} trades ({fmt(s['win_rate'], '.2%')}). "
         f"Average win {fmt(s['avg_win'])}, average loss {fmt(s['avg_loss'])}. "
         f"Best trade {fmt(s['best'])}, worst {fmt(s['worst'])}.",
@@ -202,9 +204,12 @@ def markdown(summaries, effects, months, result, config):
         "![Daily equity and drawdown](equity.png)",
         "## Losses beyond the planned budget",
         "The next published quote can cross the stop. Excess uses unrounded amounts.",
-        "| Trade | Exit fill | Budget | Net P&L | Excess |",
-        "|---|---|---:|---:|---:|",
     ]
+    if s["breaches"]:
+        lines.extend(["| Trade | Exit fill | Budget | Net P&L | Excess |",
+                      "|---|---|---:|---:|---:|"])
+    else:
+        lines.append("No closed trade exceeded its planned budget.")
     for t in w.trades:
         if t.excess_loss > 1e-8:
             lines.append(f"| {t.entry.order.trade_id} | {t.exit.day} | {t.entry.order.risk_budget:.2f} "
@@ -238,7 +243,7 @@ def markdown(summaries, effects, months, result, config):
         cells = [f"{x['trades']} | {x['return_effect_pp']:+.3f} | {x['drawdown_effect_pp']:+.3f}" for x in (a,b)]
         lines.append(f"| {a['factor']} | {cells[0]} | {cells[1]} | {label} |")
     lines.extend(["Removing a vote also changes trade frequency and costs. Small samples and sign reversals "
-                  "limit conclusions. This development run cannot establish future profitability.",
+                  "limit conclusions. This run cannot establish future profitability.",
         "## Monthly scorecard",
         f"Hit the {months[0]['target']:.2%} target in {s['hits']} of {len(months)} months. "
         f"{sum(m['pnl'] > 0 for m in months)} positive, {sum(m['pnl'] < 0 for m in months)} negative "
@@ -255,7 +260,16 @@ def markdown(summaries, effects, months, result, config):
     return "\n\n".join(lines).replace("|\n\n|", "|\n|") + "\n"
 
 
-def generate(frame, config, root=Path("reports/development")):
+def generate(frame, config, root=None, *, split="development"):
+    if split not in ("development", "validation"):
+        raise ValueError("Unsupported report split")
+    start, end = config["windows"][split]
+    dates = frame.index[frame.is_evaluation]
+    if (dates.empty or dates.min().date() < start or dates.max().date() > end
+            or frame.index.max().date() > end):
+        raise ValueError("Data does not match the report window")
+    if root is None:
+        root = Path("reports") / split
     folder = root / datetime.now().strftime("run-%Y%m%d-%H%M%S-%f")
     folder.mkdir(parents=True)
     summaries = []
@@ -271,5 +285,5 @@ def generate(frame, config, root=Path("reports/development")):
     (folder / "settings.json").write_text(json.dumps(config, default=str, indent=2), encoding="utf8")
     charts(folder, baseline.days, baseline_months)
     report = folder / "report.md"
-    report.write_text(markdown(summaries, effects, baseline_months, baseline, config), encoding="utf8")
+    report.write_text(markdown(summaries, effects, baseline_months, baseline, config, split), encoding="utf8")
     return report

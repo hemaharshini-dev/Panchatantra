@@ -12,10 +12,11 @@ Start with the phase you are working on. Open the [A–Z glossary](glossary.md) 
 | [3 · Five-factor decisions](decisions.md) | Why can one price lead to BUY or HOLD? | Reproduce a score and explain January 29, 2021 |
 | [4 · Risk and historical replay](testing.md) | How can a $50 budget be exceeded? | Trace the first trade and the worst loss |
 | [5 · Performance and factor analysis](reporting.md) | Which votes helped and how can we tell? | Compare December 2022 with its target and test a missing vote |
+| [6 · Validation](validation.md) | Did the findings repeat in 2024? | Compare the five votes and check what nine trades can tell us |
 
 ## Preview of later phases
 
-Phase 6 will evaluate the frozen candidate on validation data.
+Phase 7 rehearses the submission. Keep the final year reserved for Phase 8.
 
 ## How to keep the wiki current
 

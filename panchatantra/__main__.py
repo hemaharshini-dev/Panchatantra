@@ -12,7 +12,7 @@ def main(argv=None):
     mode.add_argument("--check-data", action="store_true", help="Verify local price history")
     mode.add_argument("--wallet-demo", action="store_true", help="Run synthetic trades")
     mode.add_argument("--backtest", action="store_true", help="Replay development and save the ledger")
-    mode.add_argument("--report", action="store_true", help="Compare development strategies")
+    mode.add_argument("--report", action="store_true", help="Compare development or validation strategies")
     mode.add_argument("--explain", metavar="YYYY-MM-DD", help="Explain five votes on a published date")
     args = parser.parse_args(argv)
     try:
@@ -26,8 +26,10 @@ def main(argv=None):
 
     start, end = config["windows"][args.split]
     print(f"EUR/USD | {args.split} | {start} to {end}")
-    if (args.backtest or args.report) and args.split != "development":
-        parser.error("Backtests and reports are development only")
+    if args.backtest and args.split != "development":
+        parser.error("Use --report --split validation for 2024")
+    if args.report and args.split == "final":
+        parser.error("The final window is reserved for frozen evaluation")
     if args.check_data or args.explain or args.backtest or args.report:
         from .data import load_prices
         try:
@@ -36,7 +38,7 @@ def main(argv=None):
             prices = load_prices(args.split, config=config)
             if args.report:
                 from .report import generate
-                print(generate(prices, config))
+                print(generate(prices, config, split=args.split))
                 return
             if args.backtest:
                 from .backtest import development_demo

@@ -1,6 +1,6 @@
 # Panchatantra build checklist
 
-Start at phase 0. Check off an item only when its evidence exists. Phase 0 passed 15 tests and dependency checks. See the [setup instructions and time reserve](../README.md). Rehearsal timing remains part of phase 7. Phase 1 verified 1,412 ECB observations and passed all 26 tests. Phase 2 passed 16 wallet cases and all 42 tests overall. Phase 3 verified 3,850 development votes and passed all 63 tests. Phase 4 passed 73 tests. The development replay lost $45.65 after costs. Phase 5 compared 15 variants and passed 84 tests. Validation and final performance remain untested.
+Start at phase 0. Check off an item only when its evidence exists. Phase 0 passed 15 tests and dependency checks. See the [setup instructions and time reserve](../README.md). Rehearsal timing remains part of phase 7. Phase 1 verified 1,412 ECB observations and passed all 26 tests. Phase 2 passed 16 wallet cases and all 42 tests overall. Phase 3 verified 3,850 development votes and passed all 63 tests. Phase 4 passed 73 tests. The development replay lost $45.65 after costs. Phase 5 compared 15 variants and passed 84 tests. Phase 6 validated unchanged rules on 2024. Net loss $18.84. Final performance remains untested.
 
 Read [the requirements](01-problem-understanding.md), use [the formulas](02-system-plan.md) as the single source for trading rules and follow [the evaluation protocol](03-build-and-validation.md) for dates and output definitions.
 
@@ -87,13 +87,13 @@ Needs phase 4. Deliver report.py and separate output directories per run and var
 
 ## Phase 6 · Decide whether the baseline works
 
-- [ ] Update the [phase wiki](wiki/README.md) and glossary for validation and comparisons. Verify the example against the implementation.
+- [x] Update the [phase wiki](wiki/README.md) and glossary for validation and comparisons. Verify the example against the implementation.
 
 Needs phase 5. Record proposed settings and comparisons before running validation on 2024.
 
-- [ ] Run with fresh capital and preceding price history for indicators only. Review return after costs, risk breaches, target hits, trade count, time invested and passive comparisons.
-- [ ] Document whether removing each factor helped, hurt or was inconclusive. Report changes in trading frequency. If the two threshold conventions disagree, explain the uncertainty.
-- [ ] Separate implementation failures from investment outcomes. Correct a bug and log the rerun. If a sound strategy loses money, preserve and explain that result. Record any redesign as another experiment on already seen validation data.
+- [x] Run with fresh capital and preceding price history for indicators only. Review return after costs, risk breaches, target hits, trade count, time invested and passive comparisons.
+- [x] Document whether removing each factor helped, hurt or was inconclusive. Report changes in trading frequency. If the two threshold conventions disagree, explain the uncertainty.
+- [x] Separate implementation failures from investment outcomes. Correct a bug and log the rerun. If a sound strategy loses money, preserve and explain that result. Record any redesign as another experiment on already seen validation data.
 
 **Proceed when** correctness checks pass and limitations can be explained. Profit is not a release condition. With too few trades to interpret, say so and use a labeled fixture for the mechanics. If final prices were already used to guide design, reserve a genuinely untouched period before continuing or disclose that the unseen-test requirement remains unmet.
 

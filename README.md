@@ -6,6 +6,10 @@ Rule-based EUR/USD trading simulation for the Dumroo hackathon. Phase 1 prepares
 
 Run `.\.venv\Scripts\python.exe -m panchatantra --explain 2021-01-29` for a development example. See the [Phase 3 lesson](docs/wiki/decisions.md) for each calculation. The preview blocks the final split.
 
+## Phase 6 validation
+
+Run `.\.venv\Scripts\python.exe -m panchatantra --split validation --report` to reproduce the 2024 comparison in a fresh reports/validation folder. See [validation results and interpretation](docs/wiki/validation.md). The report command defaults to development and blocks the final split.
+
 ## Phase 5 reporting
 
 After preparing the ECB files, run `.\.venv\Scripts\python.exe -m panchatantra --report`. Open the printed report.md path. Each run creates a new local folder under reports/development with two charts, settings.json, summary.csv, effects.csv and four CSVs for each of 15 strategies. The [Phase 5 lesson](docs/wiki/reporting.md) explains the results. The complete suite includes report checks when the ECB data is present.

@@ -131,8 +131,10 @@ Press **Ctrl+F** to find a word. Examples refer to our virtual EUR/USD wallet.
 | Risk budget | Planned loss allowance for a trade. Actual losses can exceed it. |
 | Rolling window | A fixed number of recent observations that moves forward with each new row. |
 | Round trip | One purchase followed by a sale. Both sides incur costs. |
+| Sample size | Number of examples behind a result. The 2024 win rate uses nine trades. |
 | Scheduled exit | A sale planned in advance to finish a simulation with no open position. |
 | Score | Count of passing votes. Four out of five is not a probability of profit. |
+| Selection bias | Choosing a result because it looked best in a set of trials can make expected performance look too high. |
 | SELL | Exchange all held euros back into dollars. |
 | Sensitivity analysis | Change an assumption, such as trading cost or vote cutoff, and check how results change. |
 | SHA-256 | The method used to produce the recorded file fingerprints. |
@@ -151,6 +153,7 @@ Press **Ctrl+F** to find a word. Examples refer to our virtual EUR/USD wallet.
 | Synthetic data / fixture | Synthetic prices are invented. A fixture supplies a repeatable starting point for a test. |
 | Target gap | Actual return minus the target, expressed in percentage points. |
 | Terminal / PowerShell | The terminal is the window for commands. PowerShell interprets what you type. |
+| Time invested | Fraction of recorded dates on which the wallet held any euros. |
 | Time series | Observations in chronological order. Changing their order changes what counts as the past. |
 | Trade ID | Number connecting the entry and exit of one trade within a run. |
 | Transaction costs | Direct conversion costs embedded in the buy and sell prices. The displayed total is informational. |
@@ -162,6 +165,7 @@ Press **Ctrl+F** to find a word. Examples refer to our virtual EUR/USD wallet.
 | UTC | A common time standard for comparing timestamps across countries. |
 | Validation (settings) | Checking inputs before using them. For example, exit votes must be below entry votes. |
 | Validation data | The 256 observations from 2024 reserved for checking the developed strategy. |
+| Validation run | Replay the same rules on a separate period to see which findings repeat. |
 | Variance | Average squared distance from the mean when describing the entire window. |
 | Variant | A version of an experiment with a specified change to the original setup. |
 | Version pinning | Recording exact library versions in requirements.txt so others can install the same versions. |
