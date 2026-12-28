@@ -261,7 +261,7 @@ def markdown(summaries, effects, months, result, config, split):
 
 
 def generate(frame, config, root=None, *, split="development"):
-    if split not in ("development", "validation"):
+    if split not in ("development", "validation", "final"):
         raise ValueError("Unsupported report split")
     start, end = config["windows"][split]
     dates = frame.index[frame.is_evaluation]

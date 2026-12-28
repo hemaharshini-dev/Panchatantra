@@ -1,0 +1,65 @@
+<!doctype html>
+<html lang="en">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Panchatantra · One trade, five votes</title>
+<style>
+*{box-sizing:border-box}body{margin:0;background:#f4f3eb;color:#142f36;font:18px/1.5 system-ui,sans-serif}
+main{width:min(900px,93%);margin:auto}header,nav,.row{display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap}
+header{padding:24px 0;border-bottom:2px solid}small,b{font-weight:700}small{font-size:13px;letter-spacing:.08em;color:#126557}
+h1{font:normal clamp(32px,5vw,54px)/1.1 Georgia,serif;margin:14px 0 20px}
+section{display:none;padding:24px 0}section:target{display:block}main:not(:has(section:target)) #vote{display:block}
+.row{padding:11px 15px;background:white;margin:4px 0;border-left:5px solid #147564;font-variant-numeric:tabular-nums}
+.loss{color:#983716}.miss{border-color:#b54422}strong{color:#006453}nav{margin-top:22px}
+a{color:#095e54;font-weight:bold}a.next{background:#104b46;color:white;padding:11px 20px;border-radius:6px;text-decoration:none}
+footer{font-size:14px;border-top:1px solid #b2bcb7;padding:12px 0;color:#445c61}
+@media print{section{display:block;break-after:page}nav{display:none}}
+</style>
+<main>
+<header><b>Panchatantra</b><small>EUR/USD &nbsp; / &nbsp; 2024 VALIDATION</small></header>
+<section id="vote">
+<small>01 / 04 &nbsp; · &nbsp; JANUARY 2</small>
+<h1>Would you buy euros at $1.0956?</h1>
+<p>We hold $10,000. Four votes are enough to buy. Each row checks one condition using prices published by today.</p>
+<div class="row"><b>Trend</b><span>Above the 50-price mean of 1.081192</span><strong>Pass</strong></div>
+<div class="row"><b>Momentum</b><span>Above 1.0919 ten observations ago</span><strong>Pass</strong></div>
+<div class="row"><b>Pullback</b><span>Below the five-price mean of 1.10416</span><strong>Pass</strong></div>
+<div class="row miss"><b>Volatility</b><span>0.551% exceeds the usual 0.336%</span><strong class="loss">Fail</strong></div>
+<div class="row"><b>Largest loss</b><span>46.07% of recent losses, below 50%</span><strong>Pass</strong></div>
+<p><b>4/5 · Queue BUY.</b> The wallet still holds dollars until the next quote.</p>
+<nav><span>What happens next?</span><a class="next" href="#fill">Follow the order →</a></nav>
+</section>
+<section id="fill">
+<small>02 / 04 &nbsp; · &nbsp; TRADE 01</small>
+<h1>The signal and the price we pay</h1>
+<p>We budget $50 of risk. A 2% stop with 0.03% costs each way limits spending to $2,428.62, below the $2,500 allocation cap.</p>
+<div class="row"><b>Jan 3 · Buy</b><span>Reference 1.0919 → effective 1.092228</span><strong>€2,223.55</strong></div>
+<div class="row"><b>Jan 17 · Score 2/5</b><span>Only pullback and loss concentration pass</span><b>Queue SELL</b></div>
+<div class="row"><b>Jan 18 · Sell</b><span>Reference 1.0875 → effective 1.087174</span><b>$2,417.38</b></div>
+<p class="loss"><b>Net loss of $11.24.</b> Both exchange costs are already included.</p>
+<p>January 18 scores only 3/5. Now holding dollars, we stay out. A further price drop between quotes could have exceeded the budget.</p>
+<nav><a href="#vote">← Votes</a><a class="next" href="#year">See the year →</a></nav>
+</section>
+<section id="year">
+<small>03 / 04 &nbsp; · &nbsp; 256 PUBLISHED QUOTES</small>
+<h1>Three wins in nine trades</h1>
+<p>The account ended at <b>$9,981.16</b>. The $18.84 loss includes $13.08 in costs. July gained 0.180%, the best month. All 12 months missed the 0.5% target.</p>
+<div class="row"><b>USD cash</b><span>Zero interest</span><b>0.000%</b></div>
+<div class="row"><b>Five votes</b><span>7.99% average EUR exposure</span><b>−0.188%</b></div>
+<div class="row"><b>Buy and hold 25% EUR</b><span>24.64% average exposure</span><b>−1.228%</b></div>
+<p>The largest fall from a peak was 0.654%. No trade exceeded its budget. Less time invested helps explain the smaller loss than passive EUR.</p>
+<p>Removing volatility lowered returns under both voting cutoffs. In development, pullback showed that pattern instead. Nine trades give us little evidence for changing rules.</p>
+<nav><a href="#fill">← Trade</a><a class="next" href="#change">Change one rule →</a></nav>
+</section>
+<section id="change">
+<small>04 / 04 &nbsp; · &nbsp; REHEARSAL ONLY</small>
+<h1>What if every vote must pass?</h1>
+<p>The same January 2 score of 4/5 now gives STAY OUT. The first purchase moves from January 3 to March 15. Only the entry cutoff changed.</p>
+<div class="row"><b>Four votes required</b><span>9 trades · $13.08 costs</span><b>−$18.84</b></div>
+<div class="row miss"><b>Five votes required</b><span>4 trades · $5.80 costs</span><b class="loss">−$32.45</b></div>
+<p>Fewer trades saved fees but lost more overall. We kept the original rule. Both examples use the same known validation year. The final year stays reserved.</p>
+<nav><a href="#year">← Year</a><a class="next" href="#vote">Replay from the start</a></nav>
+</section>
+<footer>Historical ECB reference rates · Simulated next-observation fills · Offline demonstration of recorded runs</footer>
+</main>
+</html>

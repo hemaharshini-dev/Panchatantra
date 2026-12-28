@@ -15,6 +15,7 @@ Press **Ctrl+F** to find a word. Examples refer to our virtual EUR/USD wallet.
 | Arithmetic mean | Sum of the observations divided by their count. |
 | Assertion | A statement of what must be true. A failed assertion fails the test. |
 | Asset | Something of value you own, such as euros. |
+| Audit trail | Records that let another reader trace a claim from prices through trades to the final balance. |
 | Average win / loss | Mean dollar gain among winners or mean dollar loss among losers, calculated separately. |
 | Backtest | Replay past prices to see what a set of rules would have done. |
 | Balance | An amount held in an account. Check whether a report means cash or total equity. |
@@ -69,6 +70,7 @@ Press **Ctrl+F** to find a word. Examples refer to our virtual EUR/USD wallet.
 | Flat | Holding no euros. A flat price instead means the quote stayed unchanged. |
 | Forex (FX) | Exchanging currencies. |
 | Fractional units | Parts of a euro. Keeping the full calculated quantity avoids rounding each intermediate step. |
+| Freeze | Record exact settings, code and intended comparisons before opening the final results. |
 | Gap risk | Risk of the next available price jumping past a planned exit level. |
 | Git | Tool that records versions of project files. A commit is a saved set of changes. |
 | Gross profit | Gain before costs on the quantity actually traded. |
@@ -76,6 +78,7 @@ Press **Ctrl+F** to find a word. Examples refer to our virtual EUR/USD wallet.
 | HOLD | Keep the euros already owned. |
 | Holdings | Assets currently owned. Our EUR holdings are measured in euros. |
 | Holdout / final test | The 255 observations from 2025 reserved for the final evaluation. |
+| Holdout evaluation | Testing fixed rules on a period whose outcomes were kept out of design decisions. |
 | In memory | Stored by the running program. The wallet history disappears when it ends unless exported. |
 | Index | A row label. Our loader uses the date to identify each observation. |
 | Integration test | A check that components work together, such as rebuilding files and reading them through the loader. |
@@ -103,6 +106,7 @@ Press **Ctrl+F** to find a word. Examples refer to our virtual EUR/USD wallet.
 | Open position / closed position | We hold euros after buying. Selling all of them closes the position. |
 | Order side | BUY spends dollars. SELL converts all held euros back to dollars. |
 | Order | Instruction to buy or sell. A pending order is waiting for execution. |
+| Out-of-sample return | The result for a period not used to design the strategy. |
 | Override | A higher priority rule changes the action suggested by the votes. |
 | Pandas / DataFrame | Pandas works with tables. A DataFrame is its spreadsheet-like table of rows and columns. |
 | Parameter / threshold | A parameter is an adjustable setting. A threshold is a cutoff such as the 80% entry vote. |

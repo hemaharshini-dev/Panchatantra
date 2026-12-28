@@ -1,0 +1,2 @@
+id,buy_signal,buy_date,buy_reference,buy_effective,spend,units,buy_cost,sell_signal,sell_date,sell_reference,sell_effective,proceeds,sell_cost,pnl,budget,excess_loss,entry_reason,exit_reason
+1,2021-01-04,2021-01-05,1.2271,1.22746813,2500.0,2036.7127576664657,0.749775067479756,2023-12-28,2023-12-29,1.105,1.1046685,2249.8924269422782,0.6751702791664332,-250.10757305772177,N/A,N/A,Passive allocation,Scheduled liquidation

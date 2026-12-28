@@ -1,6 +1,6 @@
 # Panchatantra build checklist
 
-Start at phase 0. Check off an item only when its evidence exists. Phase 0 passed 15 tests and dependency checks. See the [setup instructions and time reserve](../README.md). See [rehearsal evidence](rehearsal/checks.md) for measured timing. Phase 1 verified 1,412 ECB observations and passed all 26 tests. Phase 2 passed 16 wallet cases and all 42 tests overall. Phase 3 verified 3,850 development votes and passed all 63 tests. Phase 4 passed 73 tests. The development replay lost $45.65 after costs. Phase 5 compared 15 variants and passed 84 tests. Phase 6 validated unchanged rules on 2024. Net loss $18.84. Final performance remains untested.
+Start at phase 0. Check off an item only when its evidence exists. Phase 0 passed 15 tests and dependency checks. See the [setup instructions and time reserve](../README.md). See [rehearsal evidence](rehearsal/checks.md) for measured timing. Phase 1 verified 1,412 ECB observations and passed all 26 tests. Phase 2 passed 16 wallet cases and all 42 tests overall. Phase 3 verified 3,850 development votes and passed all 63 tests. Phase 4 passed 73 tests. The development replay lost $45.65 after costs. Phase 5 compared 15 variants and passed 84 tests. Phase 6 validated unchanged rules on 2024. Net loss $18.84. Phase 8 used the original rules on 2025. See the [final results](wiki/final.md).
 
 Read [the requirements](01-problem-understanding.md), use [the formulas](02-system-plan.md) as the single source for trading rules and follow [the evaluation protocol](03-build-and-validation.md) for dates and output definitions.
 
@@ -111,13 +111,13 @@ Needs phase 6. Keep 2025 closed.
 
 ## Phase 8 · Run once and package
 
-- [ ] Update the [phase wiki](wiki/README.md) and glossary for final evaluation and submission. Verify the example against the implementation.
+- [x] Update the [phase wiki](wiki/README.md) and glossary for final evaluation and submission. Verify the example against the implementation.
 
 Needs phase 7. Freeze the exact code revision or source snapshot, configuration, input hashes and list of comparisons.
 
-- [ ] Run the frozen evaluation on 2025. Preserve all variants, including disappointing results. Reconcile totals again. Follow the exposed-rerun policy in the evaluation protocol if a bug is found.
-- [ ] Label development, validation and final results separately. Show monthly profit, win rate, largest drawdown, target comparison, costs, loss breaches and factor evidence. Explain simulated reference-price fills.
-- [ ] Package working code, setup and data instructions, backtest report, short demo and one-page explanation with AI log. Open each file and check that relative links and chart paths work outside the original machine.
-- [ ] Preserve the final output unchanged. Use validation for any live demonstration of code changes.
+- [x] Run the frozen evaluation on 2025. Preserve all variants, including disappointing results. Reconcile totals again. Follow the exposed-rerun policy in the evaluation protocol if a bug is found.
+- [x] Label development, validation and final results separately. Show monthly profit, win rate, largest drawdown, target comparison, costs, loss breaches and factor evidence. Explain simulated reference-price fills.
+- [x] Package working code, setup and data instructions, backtest report, short demo and one-page explanation with AI log. Open each file and check that relative links and chart paths work outside the original machine.
+- [x] Preserve the final output unchanged. Use validation for any live demonstration of code changes.
 
 **Finish when** every submission item in the [brief](../Dumroo-Hackathon-1-Trading-Decision-System.pdf) can be located and reproduced. If time runs short, drop visual polish first. Explicitly disclose any missing requirement.

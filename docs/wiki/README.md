@@ -14,10 +14,9 @@ Start with the phase you are working on. Open the [A–Z glossary](glossary.md) 
 | [5 · Performance and factor analysis](reporting.md) | Which votes helped and how can we tell? | Compare December 2022 with its target and test a missing vote |
 | [6 · Validation](validation.md) | Did the findings repeat in 2024? | Compare the five votes and check what nine trades can tell us |
 | [7 · Submission rehearsal](rehearsal.md) | Can someone else reproduce the results? | Explain the first trade and change the buy threshold |
+| [8 · Final results](final.md) | Did the original strategy earn money on unseen data? | Trace a stop-loss and compare passive alternatives |
 
-## Remaining phase
-
-Phase 8 will run the final evaluation and package the submission.
+The lessons follow the project's timeline. Earlier instructions to keep 2025 closed applied before the final run. The [submission guide](../../README.md) describes the completed package.
 
 ## How to keep the wiki current
 
