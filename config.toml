@@ -1,0 +1,36 @@
+# Inclusive dates. Prices are USD per EUR.
+[windows]
+warmup = [2020-07-01, 2020-12-31]
+development = [2021-01-01, 2023-12-31]
+validation = [2024-01-01, 2024-12-31]
+final = [2025-01-01, 2025-12-31]
+
+# Lookbacks count published observations.
+[lookbacks]
+trend = 50
+momentum = 10
+pullback = 5
+volatility = 5
+volatility_history = 60
+downside = 10
+
+# Fractions, e.g. 0.80 means 80% of available votes.
+[rules]
+entry = 0.80
+exit = 0.40
+max_downside_concentration = 0.50
+
+[account]
+initial_usd = 10000
+# Per side. 1 basis point = 0.01%.
+spread_bps = 2
+slippage_bps = 1
+stress_multiplier = 2
+
+# Fractions, e.g. 0.005 means 0.5%.
+[risk]
+allocation_cap = 0.25
+trade_budget = 0.005
+stop_loss = 0.02
+drawdown_halt = 0.05
+monthly_target = 0.005

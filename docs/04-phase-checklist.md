@@ -1,6 +1,6 @@
 # Panchatantra build checklist
 
-Start at phase 0. Check off an item only when its evidence exists. All tasks are pending. The repo currently contains the brief and planning documents. No data quality, performance or runtime claim has been verified.
+Start at phase 0. Check off an item only when its evidence exists. Phase 0 passed 15 tests and dependency checks. See the [setup instructions and time reserve](../README.md). Rehearsal timing remains part of phase 7. Market data and performance are still unverified.
 
 Read [the requirements](01-problem-understanding.md), use [the formulas](02-system-plan.md) as the single source for trading rules and follow [the evaluation protocol](03-build-and-validation.md) for dates and output definitions.
 
@@ -10,10 +10,10 @@ Build the wallet before the voting logic so that a wrong account balance can be 
 
 ## Phase 0 · Make one repeatable starting point
 
-- [ ] Check the submission deadline against the brief and time remaining. Reserve time for one complete final run, review, demo and packaging. Measure these during rehearsal.
-- [ ] Create a Python environment, package, tests folder, README and config. Put dates, lookbacks, score thresholds, cash, costs, loss limits and target in one place. Document fractions versus percentages.
-- [ ] Create an experiment log with date, reason, change, data window, outcome and decision. Start a separate AI log with task, suggestion, verification, mistake if any and action taken.
-- [ ] Confirm the runner prints the selected window and configuration. Default to development. Reject overlapping evaluation windows, invalid threshold ordering, negative costs or impossible allocations. Require explicit final mode.
+- [x] Check the submission deadline against the brief and time remaining. Reserve time for one complete final run, review, demo and packaging. Measure these during rehearsal.
+- [x] Create a Python environment, package, tests folder, README and config. Put dates, lookbacks, score thresholds, cash, costs, loss limits and target in one place. Document fractions versus percentages.
+- [x] Create an experiment log with date, reason, change, data window, outcome and decision. Start a separate AI log with task, suggestion, verification, mistake if any and action taken.
+- [x] Confirm the runner prints the selected window and configuration. Default to development. Reject overlapping evaluation windows, invalid threshold ordering, negative costs or impossible allocations. Require explicit final mode.
 
 **Proceed when** a clean environment runs a smoke test and invalid settings fail with an actionable message. Use a fixed development configuration until a logged change is necessary.
 
