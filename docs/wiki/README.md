@@ -13,10 +13,11 @@ Start with the phase you are working on. Open the [A–Z glossary](glossary.md) 
 | [4 · Risk and historical replay](testing.md) | How can a $50 budget be exceeded? | Trace the first trade and the worst loss |
 | [5 · Performance and factor analysis](reporting.md) | Which votes helped and how can we tell? | Compare December 2022 with its target and test a missing vote |
 | [6 · Validation](validation.md) | Did the findings repeat in 2024? | Compare the five votes and check what nine trades can tell us |
+| [7 · Submission rehearsal](rehearsal.md) | Can someone else reproduce the results? | Explain the first trade and change the buy threshold |
 
-## Preview of later phases
+## Remaining phase
 
-Phase 7 rehearses the submission. Keep the final year reserved for Phase 8.
+Phase 8 will run the final evaluation and package the submission.
 
 ## How to keep the wiki current
 

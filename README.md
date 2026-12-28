@@ -2,49 +2,44 @@
 
 **New to trading?** Start with the [Panchatantra learning wiki](docs/wiki/README.md) or look up a word in the [glossary](docs/wiki/glossary.md).
 
-Rule-based EUR/USD trading simulation for the Dumroo hackathon. Phase 1 prepares and verifies ECB daily reference prices. Phase 2 supports manually scheduled virtual trades. Phase 3 explains rule-based signals without executing them.
+Panchatantra simulates exchanging USD for EUR at the next published ECB rate. Five votes drive decisions, and the risk rules can override a vote. No real money or external account is involved.
 
-Run `.\.venv\Scripts\python.exe -m panchatantra --explain 2021-01-29` for a development example. See the [Phase 3 lesson](docs/wiki/decisions.md) for each calculation. The preview blocks the final split.
+## Rehearsal edition
 
-## Phase 6 validation
+[One-page design and AI log](docs/rehearsal/Panchatantra.pdf) · [Offline demo](docs/rehearsal/demo.html) · [Live walkthrough](docs/wiki/rehearsal.md)
 
-Run `.\.venv\Scripts\python.exe -m panchatantra --split validation --report` to reproduce the 2024 comparison in a fresh reports/validation folder. See [validation results and interpretation](docs/wiki/validation.md). The report command defaults to development and blocks the final split.
+The Phase 7 archive contains processed July 2020–December 2024 data and saved reports. Extract it first. Use the commands below from the extracted root. Skip the data-download section when these inputs are already present. On a source-only checkout, prepare the ECB data before running the reports. The final evaluation is pending.
 
-## Phase 5 reporting
+## Quick start on Windows
 
-After preparing the ECB files, run `.\.venv\Scripts\python.exe -m panchatantra --report`. Open the printed report.md path. Each run creates a new local folder under reports/development with two charts, settings.json, summary.csv, effects.csv and four CSVs for each of 15 strategies. The [Phase 5 lesson](docs/wiki/reporting.md) explains the results. The complete suite includes report checks when the ECB data is present.
-
-## Phase 4 development replay
-
-After preparing data, run `.\.venv\Scripts\python.exe -m panchatantra --backtest`. This replaces the local development ledger at `reports/development/ledger.json`. See the [risk and replay lesson](docs/wiki/testing.md) for the calculations and observed breaches. Phase 4 limits this command to development.
-
-## Run on Windows
-
-From the repository root in PowerShell, use Python 3.13 (tested with 3.13.3). For a new checkout, create the isolated environment and install dependencies once.
+Use PowerShell with Python 3.13.3. A new environment needs package access during installation. Once dependencies and processed prices are available, tests and report generation run locally.
 
 ```powershell
 python -m venv .venv
 .\.venv\Scripts\python.exe -m pip install -r requirements.txt
-```
-
-For the existing environment, start here. No activation is needed.
-
-```powershell
-.\.venv\Scripts\python.exe -m panchatantra
-.\.venv\Scripts\python.exe -m pytest -q
 .\.venv\Scripts\python.exe -m pip check
+.\.venv\Scripts\python.exe -m pytest -q -rs
+.\.venv\Scripts\python.exe -m panchatantra --split validation --explain 2024-01-02
+.\.venv\Scripts\python.exe -m panchatantra --split validation --report
 ```
 
-Expect a development preview for 2021–2023, the settings, passing tests and no broken requirements. Use `--split validation` for the 2024 preview. Only explicit `--split final` selects 2025. No preview opens prices.
+Expected for the rehearsal archive: 84 passes and two raw-archive checks skipped. The January 2 signal is BUY when flat. The report prints its own new path. Expect nine trades and $9,981.16 closing cash. The saved evidence in the archive is under evidence/development and evidence/validation. The separate evidence/trial folder contains a practice change only.
 
-## Where things live
+## Command guide
 
-- [config.toml](config.toml) holds the simulation settings. Use 0.005 for 0.5%. Costs are basis points per side. Lookbacks count observations.
-- [Configuration checks](panchatantra/config.py) reject invalid inputs. Try a copy with `--config trial.toml` to preserve the baseline.
-- [Tests](tests/test_setup.py) check setup behavior. [Data tests](tests/test_data.py) include an offline rebuild after downloading and preparing the exports. Generated files there stay local.
-- [Phase checklist](docs/04-phase-checklist.md) tracks progress. Update the [experiment log](docs/experiments.md) and [AI log](docs/ai-log.md) as work proceeds.
+Run `.\.venv\Scripts\python.exe -m panchatantra` for the configuration preview. Append one option from this table.
 
-The brief lists 28 December 2026 at 19:00 IST as the deadline. At the 16:33 IST setup check about 147 minutes remained. Provisionally reserve 18:15–19:00 IST for the final run, review, demo and packaging. Revisit that estimate using measured rehearsal time.
+| Option | Result |
+|---|---|
+| `--check-data` | Check the selected local prices |
+| `--wallet-demo` | Three invented examples |
+| `--explain 2021-01-29` | Inspect the votes for one published development date |
+| `--backtest` | Refresh the development ledger |
+| `--report` | Generate a development report, charts and CSVs for all 15 variants |
+| `--split validation --report` | Repeat on 2024 in a new timestamped folder |
+| `--split validation --config docs/rehearsal/unanimous.toml --report` | Practice requiring all five votes |
+
+See [settings](config.toml), the [phase checklist](docs/04-phase-checklist.md), [experiment log](docs/experiments.md) and [AI log](docs/ai-log.md). Report and explanation commands reject the final split during rehearsal.
 
 ## Phase 1 data
 

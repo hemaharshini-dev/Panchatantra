@@ -1,6 +1,6 @@
 # Panchatantra build checklist
 
-Start at phase 0. Check off an item only when its evidence exists. Phase 0 passed 15 tests and dependency checks. See the [setup instructions and time reserve](../README.md). Rehearsal timing remains part of phase 7. Phase 1 verified 1,412 ECB observations and passed all 26 tests. Phase 2 passed 16 wallet cases and all 42 tests overall. Phase 3 verified 3,850 development votes and passed all 63 tests. Phase 4 passed 73 tests. The development replay lost $45.65 after costs. Phase 5 compared 15 variants and passed 84 tests. Phase 6 validated unchanged rules on 2024. Net loss $18.84. Final performance remains untested.
+Start at phase 0. Check off an item only when its evidence exists. Phase 0 passed 15 tests and dependency checks. See the [setup instructions and time reserve](../README.md). See [rehearsal evidence](rehearsal/checks.md) for measured timing. Phase 1 verified 1,412 ECB observations and passed all 26 tests. Phase 2 passed 16 wallet cases and all 42 tests overall. Phase 3 verified 3,850 development votes and passed all 63 tests. Phase 4 passed 73 tests. The development replay lost $45.65 after costs. Phase 5 compared 15 variants and passed 84 tests. Phase 6 validated unchanged rules on 2024. Net loss $18.84. Final performance remains untested.
 
 Read [the requirements](01-problem-understanding.md), use [the formulas](02-system-plan.md) as the single source for trading rules and follow [the evaluation protocol](03-build-and-validation.md) for dates and output definitions.
 
@@ -99,13 +99,13 @@ Needs phase 5. Record proposed settings and comparisons before running validatio
 
 ## Phase 7 · Rehearse the rule-based submission
 
-- [ ] Update the [phase wiki](wiki/README.md) and glossary for rehearsal and reproducibility. Verify the example against the implementation.
+- [x] Update the [phase wiki](wiki/README.md) and glossary for rehearsal and reproducibility. Verify the example against the implementation.
 
 Needs phase 6. Keep 2025 closed.
 
-- [ ] Rebuild from README instructions in a fresh environment. Run tests and regenerate validation outputs from the saved input. Record elapsed time and dependency versions.
-- [ ] Draft the one-page design, limitations, omissions and AI log. Prepare a short demo using validation data. Practice a configuration change in a separate run directory.
-- [ ] Save a restorable baseline with code, configuration, input manifest, reports and instructions. Estimate remaining time from rehearsal, including final review and packaging.
+- [x] Rebuild from README instructions in a fresh environment. Run tests and regenerate validation outputs from the saved input. Record elapsed time and dependency versions.
+- [x] Draft the one-page design, limitations, omissions and AI log. Prepare a short demo using validation data. Practice a configuration change in a separate run directory.
+- [x] Save a restorable baseline with code, configuration, input manifest, reports and instructions. Estimate remaining time from rehearsal, including final review and packaging.
 
 **Proceed to Phase 8** once the rule-based strategy can be reproduced and explained in rehearsal.
 

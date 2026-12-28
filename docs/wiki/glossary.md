@@ -27,10 +27,12 @@ Press **Ctrl+F** to find a word. Examples refer to our virtual EUR/USD wallet.
 | Breakeven | A completed trade with zero net gain or loss after costs. |
 | Budget breach | A realized loss larger than the planned allowance. |
 | BUY | Exchange some USD for EUR. |
+| Byte-for-byte match | Two files contain exactly the same sequence of bytes, including formatting. |
 | Capital | Money available to start or run the strategy. |
 | Cash | Dollars currently held in our wallet. |
 | Checksum | File fingerprint used to detect a change. |
 | Class / object | A class is a blueprint. An object is one instance, such as a fresh wallet with its own balance. |
+| Clean environment | Fresh Python environment with only the required project packages installed. |
 | CLI | Command-line interface. You choose an action by typing a command and options. |
 | Configuration / TOML | Settings stored separately from code. TOML groups named values into sections. |
 | CSV | A table stored as text with comma-separated columns. |
@@ -125,6 +127,7 @@ Press **Ctrl+F** to find a word. Examples refer to our virtual EUR/USD wallet.
 | Realized / unrealized | A gain or loss locked in by selling / still changing while held. |
 | Reconciliation | Checking that different ways of computing the same balance agree. |
 | Reference rate | Published benchmark used before our simulated costs. |
+| Rehearsal | Practice setup, demonstration and a small change before the final evaluation. |
 | Repository (repo) | The project folder and its tracked history. The root is its top folder. |
 | Reproducibility | Getting the same output again with the same input, settings and code. |
 | Return | Gain or loss divided by the starting value, usually shown as a percentage. |
@@ -144,6 +147,7 @@ Press **Ctrl+F** to find a word. Examples refer to our virtual EUR/USD wallet.
 | Simple return | New price divided by previous price minus one. Multiply by 100 to express it as a percentage. |
 | Slippage | Difference between expected and actual execution prices. Our simulation assumes a small adverse change. |
 | Smoke test | A quick check that the program starts and performs a basic task. |
+| Snapshot | Saved copy of the exact code, settings, data and results needed to repeat a run. |
 | Spread | Gap between buy and sell quotes. Our simulation uses a fixed allowance per exchange. |
 | Square root | A number that multiplied by itself gives the original value. The positive square root of 16 is 4. |
 | STAY OUT | Keep cash when no position is open. |
@@ -158,6 +162,7 @@ Press **Ctrl+F** to find a word. Examples refer to our virtual EUR/USD wallet.
 | Trade ID | Number connecting the entry and exit of one trade within a run. |
 | Transaction costs | Direct conversion costs embedded in the buy and sell prices. The displayed total is informational. |
 | Trend | General direction of prices over a period. |
+| Trial configuration | Separate settings file used to test a change while keeping the original intact. |
 | Trough | Low point following a peak. Their difference measures the decline. |
 | Unavailable | Too little history to calculate a full score. No signal is issued. |
 | Unit test | A focused check of one small behavior, such as rejecting a negative cost. |
