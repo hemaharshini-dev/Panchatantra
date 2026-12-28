@@ -1,6 +1,10 @@
 # Panchatantra
 
-Rule-based EUR/USD trading simulation for the Dumroo hackathon. Phase 1 prepares and verifies ECB daily reference prices. No trades or ML yet.
+**New to trading?** Start with the [Panchatantra learning wiki](docs/wiki/README.md) or look up a word in the [glossary](docs/wiki/glossary.md).
+
+Rule-based EUR/USD trading simulation for the Dumroo hackathon. Phase 1 prepares and verifies ECB daily reference prices. Phase 2 supports manually scheduled virtual trades. Phase 3 explains rule-based signals without executing them.
+
+Run `.\.venv\Scripts\python.exe -m panchatantra --explain 2021-01-29` for a development example. See the [Phase 3 lesson](docs/wiki/decisions.md) for each calculation. The preview blocks the final split.
 
 ## Run on Windows
 
@@ -51,3 +55,16 @@ Rebuild offline from both snapshots and verify the development and validation pa
 ```
 
 The [loader](panchatantra/data.py) checks the two exports against each other and the expected weekday calendar excluding TARGET holidays. No missing date is filled. Each processed CSV contains date and usd_per_eur in ascending order. The loader adds is_evaluation to distinguish 65 preceding observations for calculations from days eligible for trading. Keep final.csv closed until phase 8. This separation is enforced by the normal loader, not filesystem permissions.
+
+## Phase 2 wallet
+
+Run three independent examples with invented prices and the configured costs.
+
+```powershell
+.\.venv\Scripts\python.exe -m panchatantra --wallet-demo
+.\.venv\Scripts\python.exe -m pytest tests/test_portfolio.py -q
+```
+
+The [wallet](panchatantra/portfolio.py) starts in USD. Call observe once per published date, then optionally queue buy or sell. The next supplied observation fills the order. A buy spends a fixed dollar amount and a sell converts all euros back. The caller must supply every date in order. The final scheduled exit can be queued on the preceding observation in Phase 4.
+
+Cash plus euros valued at the reference rate gives current equity. A worse conversion rate on each side embeds the costs. The separate cost total explains the fills and is never deducted again. The wallet keeps balances, fills, trade IDs, reasons and closed profit or loss in memory for each run. Risk budgets are recorded for comparison. Automatic sizing, stops and halts belong to Phase 4.

@@ -5,22 +5,35 @@ from .config import DEFAULT_CONFIG, SPLITS, load_config
 
 
 def main(argv=None):
-    parser = argparse.ArgumentParser(description="Check Panchatantra settings only")
+    parser = argparse.ArgumentParser(description="Check settings, data or virtual wallet")
     parser.add_argument("--config", type=Path, default=DEFAULT_CONFIG)
     parser.add_argument("--split", choices=SPLITS, default="development")
-    parser.add_argument("--check-data", action="store_true", help="Verify local price history")
+    mode = parser.add_mutually_exclusive_group()
+    mode.add_argument("--check-data", action="store_true", help="Verify local price history")
+    mode.add_argument("--wallet-demo", action="store_true", help="Run synthetic trades")
+    mode.add_argument("--explain", metavar="YYYY-MM-DD", help="Explain five votes on a published date")
     args = parser.parse_args(argv)
     try:
         config = load_config(args.config)
+        if args.wallet_demo:
+            from .portfolio import demo
+            demo(config)
+            return
     except (OSError, ValueError) as error:
         parser.error(str(error))
 
     start, end = config["windows"][args.split]
     print(f"EUR/USD | {args.split} | {start} to {end}")
-    if args.check_data:
+    if args.check_data or args.explain:
         from .data import load_prices
         try:
+            if args.explain and args.split == "final":
+                parser.error("The final window is reserved for frozen evaluation")
             prices = load_prices(args.split, config=config)
+            if args.explain:
+                from .strategy import preview
+                preview(prices, config, args.explain)
+                return
         except (OSError, ValueError) as error:
             parser.error(f"{error}. Check settings and run python -m panchatantra.data")
         active = prices.is_evaluation
