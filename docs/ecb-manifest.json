@@ -1,0 +1,58 @@
+{
+  "units": "USD per EUR",
+  "sources": {
+    "zip": {
+      "url": "https://www.ecb.europa.eu/stats/eurofxref/eurofxref-hist.zip",
+      "sha256": "94a5631a48939beac1bd4478b7982057fa4142902cd9ad2fbfe20ee5abca37bd",
+      "download_file_mtime_utc": "2026-12-28T11:11:37.975197+00:00",
+      "duplicates_removed": 0
+    },
+    "xml": {
+      "url": "https://www.ecb.europa.eu/stats/eurofxref/eurofxref-hist.xml",
+      "sha256": "8529191ac0fad7363d50ba70e041288c887bf4a292134500bc16f8efa3e254fc",
+      "download_file_mtime_utc": "2026-12-28T11:11:43.499826+00:00",
+      "duplicates_removed": 0
+    }
+  },
+  "partitions": {
+    "warmup": {
+      "first": "2020-07-01",
+      "last": "2020-12-31",
+      "rows": 131,
+      "by_year": {
+        "2020": 131
+      },
+      "sha256": "8fb68d8ea98e0f3442615221f4494396c9ba6794138d4dcc6ef77751e556488f"
+    },
+    "development": {
+      "first": "2021-01-04",
+      "last": "2023-12-29",
+      "rows": 770,
+      "by_year": {
+        "2021": 258,
+        "2022": 257,
+        "2023": 255
+      },
+      "sha256": "e3521f54b415b8711e6386d7b04597528b09841f0070ce06028d07b6949dbda5"
+    },
+    "validation": {
+      "first": "2024-01-02",
+      "last": "2024-12-31",
+      "rows": 256,
+      "by_year": {
+        "2024": 256
+      },
+      "sha256": "76a9dbbc85b3e19159e229591bb1ccead6515d7866750de09df07f2d8e02160b"
+    },
+    "final": {
+      "first": "2025-01-02",
+      "last": "2025-12-31",
+      "rows": 255,
+      "by_year": {
+        "2025": 255
+      },
+      "sha256": "f51be9c6cce1142a9832b789663b157912d1e9888c4251a9564f9bf9b6912e87"
+    }
+  },
+  "prior_prices_required": 65
+}

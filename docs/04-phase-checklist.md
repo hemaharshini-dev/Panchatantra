@@ -1,6 +1,6 @@
 # Panchatantra build checklist
 
-Start at phase 0. Check off an item only when its evidence exists. Phase 0 passed 15 tests and dependency checks. See the [setup instructions and time reserve](../README.md). Rehearsal timing remains part of phase 7. Market data and performance are still unverified.
+Start at phase 0. Check off an item only when its evidence exists. Phase 0 passed 15 tests and dependency checks. See the [setup instructions and time reserve](../README.md). Rehearsal timing remains part of phase 7. Phase 1 verified 1,412 ECB observations and passed all 26 tests. Trading performance remains untested.
 
 Read [the requirements](01-problem-understanding.md), use [the formulas](02-system-plan.md) as the single source for trading rules and follow [the evaluation protocol](03-build-and-validation.md) for dates and output definitions.
 
@@ -21,10 +21,10 @@ Build the wallet before the voting logic so that a wrong account balance can be 
 
 Needs phase 0. Deliver data.py, raw snapshot, cleaned partitions and a source manifest.
 
-- [ ] Obtain the ECB file described in the system plan. Check the quote direction against a source row in development. At 1.10 USD per EUR, USD 110 buys EUR 100 before costs.
-- [ ] Sort dates, reject invalid prices and conflicting duplicates, log exact duplicates removed and review gaps. Confirm each evaluation year has all expected publication dates using the source calendar or a second export. Do not assume 365 rows.
-- [ ] Partition at ingestion. Keep 2025 prices out of development and validation loaders, charts and exploratory summaries. Record only structural checks and hashes for that partition.
-- [ ] Verify the first evaluated day has 65 earlier prices. Five returns need six prices, and comparing today's volatility with 60 prior values needs 66 prices including today.
+- [x] Obtain the ECB file described in the system plan. Check the quote direction against a source row in development. At 1.10 USD per EUR, USD 110 buys EUR 100 before costs.
+- [x] Sort dates, reject invalid prices and conflicting duplicates, log exact duplicates removed and review gaps. Confirm each evaluation year has all expected publication dates using the source calendar or a second export. Do not assume 365 rows.
+- [x] Partition at ingestion. Keep 2025 prices out of development and validation loaders, charts and exploratory summaries. Record only structural checks and hashes for that partition.
+- [x] Verify the first evaluated day has 65 earlier prices. Five returns need six prices, and comparing today's volatility with 60 prior values needs 66 prices including today.
 
 **Proceed when** a second offline load reproduces the cleaned rows and an automated test rejects access beyond the selected window. If the archive fails, try the same series in the ECB portal. If both fail, continue isolated tests on labeled fixtures. Do not claim that fixture results validate EUR/USD.
 
