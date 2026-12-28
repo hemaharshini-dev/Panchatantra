@@ -8,6 +8,7 @@ Press **Ctrl+F** to find a word. Examples refer to our virtual EUR/USD wallet.
 |---|---|
 | .gitignore | Rules telling Git which untracked files to leave out, such as local datasets. |
 | Ablation | Repeat a test with one piece removed to see what changes. |
+| Allocation cap | Maximum share of account value permitted for a purchase. |
 | Allocation | Share of the account invested in an asset. |
 | Amount invested / spend | Dollars committed at purchase, including the effect of the buy cost. |
 | Arithmetic mean | Sum of the observations divided by their count. |
@@ -20,6 +21,8 @@ Press **Ctrl+F** to find a word. Examples refer to our virtual EUR/USD wallet.
 | Basis point (bp) | One hundredth of a percentage point. 100 bps equal 1%. |
 | Bearish / bullish | Expecting a price to fall / rise. |
 | Benchmark | A reference for comparison, such as buying once and holding. |
+| Binding constraint | The limit that gives the smallest permitted investment. |
+| Budget breach | A realized loss larger than the planned allowance. |
 | BUY | Exchange some USD for EUR. |
 | Capital | Money available to start or run the strategy. |
 | Cash | Dollars currently held in our wallet. |
@@ -38,6 +41,7 @@ Press **Ctrl+F** to find a word. Examples refer to our virtual EUR/USD wallet.
 | Default | The choice used when you give no override. Our default split is development. |
 | Development data | The 770 observations from 2021–2023 used to build and debug the rules. |
 | Downside concentration | Largest single loss divided by the sum of loss sizes in the window. No losses gives zero here. |
+| Drawdown halt | A rule that blocks new entries for the rest of this run after a large decline from the peak. |
 | Drawdown | Percentage decline from the highest account value reached so far. |
 | Duplicate / conflict | Repeated dates with the same rate are counted and removed. Different rates on one date stop processing. |
 | ECB | European Central Bank, the publisher of our exchange rates. |
@@ -73,9 +77,10 @@ Press **Ctrl+F** to find a word. Examples refer to our virtual EUR/USD wallet.
 | Ledger | Record of transactions and balances. |
 | Leverage | Taking exposure larger than your own capital would normally allow. Our wallet uses no borrowing. |
 | Library / dependency | Reusable code. A library the project relies on is a dependency. |
+| Liquidation | Selling the entire position and converting it to cash. |
 | Long position | Owning euros so a rising EUR/USD increases their dollar value. |
 | Lookback | Number of past observations used in a calculation. |
-| Machine learning (ML) | Learning relationships from examples. Our first strategy uses fixed rules. |
+| Machine learning (ML) | Learning relationships from examples. Panchatantra uses fixed rules throughout and does not train a model. |
 | Manifest | File describing the dataset, its source, dates, counts and fingerprints. |
 | Mark to market | Update equity using the latest reference price even if no trade occurs. |
 | Matplotlib | A library for drawing charts, installed for later reports. |
@@ -91,9 +96,11 @@ Press **Ctrl+F** to find a word. Examples refer to our virtual EUR/USD wallet.
 | Open position / closed position | We hold euros after buying. Selling all of them closes the position. |
 | Order side | BUY spends dollars. SELL converts all held euros back to dollars. |
 | Order | Instruction to buy or sell. A pending order is waiting for execution. |
+| Override | A higher priority rule changes the action suggested by the votes. |
 | Pandas / DataFrame | Pandas works with tables. A DataFrame is its spreadsheet-like table of rows and columns. |
 | Parameter / threshold | A parameter is an adjustable setting. A threshold is a cutoff such as the 80% entry vote. |
 | Partition / split | A separate slice of history assigned a specific purpose. |
+| Peak equity | Highest observed account value so far, including starting money. |
 | Pending order | A request waiting for the next supplied price. Only one can wait at a time. |
 | Percentage point | The difference between percentages. Going from 2% to 5% is a rise of three percentage points. |
 | pip | Python's package installer. The command pip check checks installed dependency compatibility. |
@@ -117,6 +124,7 @@ Press **Ctrl+F** to find a word. Examples refer to our virtual EUR/USD wallet.
 | Risk budget | Planned loss allowance for a trade. Actual losses can exceed it. |
 | Rolling window | A fixed number of recent observations that moves forward with each new row. |
 | Round trip | One purchase followed by a sale. Both sides incur costs. |
+| Scheduled exit | A sale planned in advance to finish a simulation with no open position. |
 | Score | Count of passing votes. Four out of five is not a probability of profit. |
 | SELL | Exchange all held euros back into dollars. |
 | SHA-256 | The method used to produce the recorded file fingerprints. |
@@ -129,6 +137,7 @@ Press **Ctrl+F** to find a word. Examples refer to our virtual EUR/USD wallet.
 | Spread | Gap between buy and sell quotes. Our simulation uses a fixed allowance per exchange. |
 | Square root | A number that multiplied by itself gives the original value. The positive square root of 16 is 4. |
 | STAY OUT | Keep cash when no position is open. |
+| Stop price | The reference level that triggers a sell request. The fill can be higher or lower. |
 | Stop-loss | A condition that triggers an exit request. The eventual price can differ. |
 | Stress test | Repeat an example under tougher assumptions. We test doubling costs from 3 to 6 basis points per side. |
 | Synthetic data / fixture | Synthetic prices are invented. A fixture supplies a repeatable starting point for a test. |
@@ -137,6 +146,7 @@ Press **Ctrl+F** to find a word. Examples refer to our virtual EUR/USD wallet.
 | Trade ID | Number connecting the entry and exit of one trade within a run. |
 | Transaction costs | Direct conversion costs embedded in the buy and sell prices. The displayed total is informational. |
 | Trend | General direction of prices over a period. |
+| Trough | Low point following a peak. Their difference measures the decline. |
 | Unavailable | Too little history to calculate a full score. No signal is issued. |
 | Unit test | A focused check of one small behavior, such as rejecting a negative cost. |
 | Units | Quantity held. In this project one unit is one euro. |

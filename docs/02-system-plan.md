@@ -10,7 +10,7 @@ Normalize to ascending unique date and positive finite USD per EUR price P. Filt
 
 ## Five equal votes
 
-The first release has no training step. Historical prices provide inputs to fixed formulas and a way to replay past decisions. A score of 4/5 means four conditions passed. It gives no probability of profit.
+The rule-based system has no training step. Historical prices provide inputs to fixed formulas and a way to replay past decisions. A score of 4/5 means four conditions passed. It gives no probability of profit.
 
 At publication t, compute simple returns r = P / previous P − 1. Windows include t unless marked prior. Each vote is 1 if its condition passes and 0 otherwise. Require complete windows including 60 previous five-return volatility values. Missing history blocks entry.
 

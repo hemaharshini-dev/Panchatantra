@@ -10,10 +10,11 @@ Start with the phase you are working on. Open the [A–Z glossary](glossary.md) 
 | [1 · Historical data](prices.md) | How does a published price become a usable row? | Convert currencies and check 770 development rows |
 | [2 · Virtual wallet](trade.md) | Why did a $100 opportunity earn $99.28? | Follow the receipt, then replay all three outcomes |
 | [3 · Five-factor decisions](decisions.md) | Why can one price lead to BUY or HOLD? | Reproduce a score and explain January 29, 2021 |
+| [4 · Risk and historical replay](testing.md) | How can a $50 budget be exceeded? | Trace the first trade and the worst loss |
 
 ## Preview of later phases
 
-Phase 4 will connect signals to the wallet and enforce risk limits. [Reading a backtest](testing.md) previews Phases 4–6. These pages explain the plan. The wallet examples use invented prices and manual orders.
+Phase 5 will compare the strategy with alternatives and produce a monthly report. Phase 6 will evaluate the frozen candidate on validation data.
 
 ## How to keep the wiki current
 

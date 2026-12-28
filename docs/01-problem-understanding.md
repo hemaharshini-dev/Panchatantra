@@ -20,7 +20,7 @@ Use only historical or simulated data. No real money. Missing the profit target 
 
 ## Decisions the brief leaves open
 
-The agreed first release uses fixed rules. The brief does not require machine learning. See the [phase checklist](04-phase-checklist.md) for the order of work and the conditions for even considering an ML experiment. All prices, targets, lookback windows and costs in examples are design assumptions unless identified as observed data.
+Panchatantra uses fixed rules throughout the project. The [phase checklist](04-phase-checklist.md) takes the same five-factor strategy through analysis, validation, rehearsal and final evaluation. All prices, targets, lookback windows and costs in examples are design assumptions unless identified as observed data.
 
 The [system plan](02-system-plan.md) proposes unleveraged conversion between USD and EUR on the EUR/USD spot market. BUY converts some dollars into euros. SELL converts held euros back to dollars. STAY OUT while invested means no new order, recorded as HOLD in the position log. Short selling is unnecessary. The proposed target measures performance without forcing trades to meet a quota.
 

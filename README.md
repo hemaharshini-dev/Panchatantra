@@ -6,6 +6,10 @@ Rule-based EUR/USD trading simulation for the Dumroo hackathon. Phase 1 prepares
 
 Run `.\.venv\Scripts\python.exe -m panchatantra --explain 2021-01-29` for a development example. See the [Phase 3 lesson](docs/wiki/decisions.md) for each calculation. The preview blocks the final split.
 
+## Phase 4 development replay
+
+After preparing data, run `.\.venv\Scripts\python.exe -m panchatantra --backtest`. This replaces the local development ledger at `reports/development/ledger.json`. See the [risk and replay lesson](docs/wiki/testing.md) for the calculations and observed breaches. Phase 4 limits this command to development.
+
 ## Run on Windows
 
 From the repository root in PowerShell, use Python 3.13 (tested with 3.13.3). For a new checkout, create the isolated environment and install dependencies once.
@@ -32,7 +36,7 @@ Expect a development preview for 2021–2023, the settings, passing tests and no
 - [Tests](tests/test_setup.py) check setup behavior. [Data tests](tests/test_data.py) include an offline rebuild after downloading and preparing the exports. Generated files there stay local.
 - [Phase checklist](docs/04-phase-checklist.md) tracks progress. Update the [experiment log](docs/experiments.md) and [AI log](docs/ai-log.md) as work proceeds.
 
-The brief lists 28 December 2026 at 19:00 IST as the deadline. At the 16:33 IST setup check about 147 minutes remained. Provisionally reserve 18:15–19:00 IST for the final run, review, demo and packaging. Revisit that estimate using measured rehearsal time. Skip ML if it would consume the reserve.
+The brief lists 28 December 2026 at 19:00 IST as the deadline. At the 16:33 IST setup check about 147 minutes remained. Provisionally reserve 18:15–19:00 IST for the final run, review, demo and packaging. Revisit that estimate using measured rehearsal time.
 
 ## Phase 1 data
 

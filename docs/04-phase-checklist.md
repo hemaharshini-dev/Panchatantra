@@ -1,6 +1,6 @@
 # Panchatantra build checklist
 
-Start at phase 0. Check off an item only when its evidence exists. Phase 0 passed 15 tests and dependency checks. See the [setup instructions and time reserve](../README.md). Rehearsal timing remains part of phase 7. Phase 1 verified 1,412 ECB observations and passed all 26 tests. Phase 2 passed 16 wallet cases and all 42 tests overall. Phase 3 verified 3,850 development votes and passed all 63 tests. Strategy profitability remains untested.
+Start at phase 0. Check off an item only when its evidence exists. Phase 0 passed 15 tests and dependency checks. See the [setup instructions and time reserve](../README.md). Rehearsal timing remains part of phase 7. Phase 1 verified 1,412 ECB observations and passed all 26 tests. Phase 2 passed 16 wallet cases and all 42 tests overall. Phase 3 verified 3,850 development votes and passed all 63 tests. Phase 4 passed 73 tests. The development replay lost $45.65 after costs. Validation and final performance remain untested.
 
 Read [the requirements](01-problem-understanding.md), use [the formulas](02-system-plan.md) as the single source for trading rules and follow [the evaluation protocol](03-build-and-validation.md) for dates and output definitions.
 
@@ -60,15 +60,15 @@ Needs phase 0. Deliver factors.py and strategy.py.
 
 ## Phase 4 · Connect rules, risk and execution
 
-- [ ] Update the [phase wiki](wiki/README.md) and glossary for risk limits and replay. Verify the example against the implementation.
+- [x] Update the [phase wiki](wiki/README.md) and glossary for risk limits and replay. Verify the example against the implementation.
 
 Needs phases 1–3 for historical replay. Deliver risk.py and backtest.py.
 
-- [ ] Each day, fill the previously queued order, value the wallet, update peak and drawdown, evaluate risk, then allow a score-based decision. Record actual and intended actions separately. Only the next published observation can fill a new signal.
-- [ ] Apply the overall halt before trade stop and ordinary exit. If several trigger, sell once and retain all reasons. A halt blocks further entries for that run. Continue logging cash through the end.
-- [ ] Compute buy spend from the smaller permitted amount under the loss budget, allocation cap and available cash. Test which constraint binds. Skip zero spend.
-- [ ] Test an overnight gap through the stop, a weekend, simultaneous limits, an early halt, a position spanning months and a signal on the penultimate day. Suppress buys scheduled for the last observation. On that observation execute an existing exit or scheduled liquidation exactly once. Revalue after costs.
-- [ ] Replay development twice and compare ledger contents. Inspect one entry and exit against the raw rows. If no trades occur, count eligible days, score frequencies, vetoes and pending orders before changing anything.
+- [x] Each day, fill the previously queued order, value the wallet, update peak and drawdown, evaluate risk, then allow a score-based decision. Record actual and intended actions separately. Only the next published observation can fill a new signal.
+- [x] Apply the overall halt before trade stop and ordinary exit. If several trigger, sell once and retain all reasons. A halt blocks further entries for that run. Continue logging cash through the end.
+- [x] Compute buy spend from the smaller permitted amount under the loss budget, allocation cap and available cash. Test which constraint binds. Skip zero spend.
+- [x] Test an overnight gap through the stop, a weekend, simultaneous limits, an early halt, a position spanning months and a signal on the penultimate day. Suppress buys scheduled for the last observation. On that observation execute an existing exit or scheduled liquidation exactly once. Revalue after costs.
+- [x] Replay development twice and compare ledger contents. Inspect one entry and exit against the raw rows. If no trades occur, count eligible days, score frequencies, vetoes and pending orders before changing anything.
 
 **Proceed when** every fill has a prior signal or documented scheduled exit, every loss beyond budget is visible and final holdings are zero.
 
@@ -95,9 +95,9 @@ Needs phase 5. Record proposed settings and comparisons before running validatio
 - [ ] Document whether removing each factor helped, hurt or was inconclusive. Report changes in trading frequency. If the two threshold conventions disagree, explain the uncertainty.
 - [ ] Separate implementation failures from investment outcomes. Correct a bug and log the rerun. If a sound strategy loses money, preserve and explain that result. Record any redesign as another experiment on already seen validation data.
 
-**Proceed when** correctness checks pass and limitations can be explained. Profit is not a release condition. With too few trades to interpret, say so, use a labeled fixture for the mechanics and skip ML. If final prices were already used to guide design, reserve a genuinely untouched period before continuing or disclose that the unseen-test requirement remains unmet.
+**Proceed when** correctness checks pass and limitations can be explained. Profit is not a release condition. With too few trades to interpret, say so and use a labeled fixture for the mechanics. If final prices were already used to guide design, reserve a genuinely untouched period before continuing or disclose that the unseen-test requirement remains unmet.
 
-## Phase 7 · Rehearse before deciding on extras
+## Phase 7 · Rehearse the rule-based submission
 
 - [ ] Update the [phase wiki](wiki/README.md) and glossary for rehearsal and reproducibility. Verify the example against the implementation.
 
@@ -107,20 +107,7 @@ Needs phase 6. Keep 2025 closed.
 - [ ] Draft the one-page design, limitations, omissions and AI log. Prepare a short demo using validation data. Practice a configuration change in a separate run directory.
 - [ ] Save a restorable baseline with code, configuration, input manifest, reports and instructions. Estimate remaining time from rehearsal, including final review and packaging.
 
-**Default decision** — Go directly to phase 8. Only take the optional branch if all checks pass, validation contains interpretable trades, the team can explain the baseline, and time remains for the entire experiment plus a repeat rehearsal without using the final-run reserve. If unsure, skip ML.
-
-### Optional branch · Test one ML idea
-
-- [ ] If attempted, document the ML experiment and new terms in the [wiki](wiki/README.md).
-
-The proposed small experiment asks whether a learned entry filter improves the existing rules. It is outside the required submission.
-
-1. Keep the same five numeric factors. Use 2021–2023 for training. For a decision at observation t, label whether buying at t+1 and selling at t+6 would earn a positive return after both costs. Discard rows whose exit falls outside training. This fixed horizon is a proxy for the strategy's variable holding period.
-2. Fit scaling and one logistic regression on training data alone. If either class is absent, data are too sparse or the pipeline cannot be verified, stop. Keep dependencies separate from the baseline.
-3. For a proposed first comparison, allow a rule-approved BUY only when the model score is at least 0.5. Leave exits, sizing, dates, costs and risk unchanged. Compare both on 2024 and count blocked trades. Avoid searching many cutoffs.
-4. Log the results even if worse. On unclear benefit, unexplained behavior or deadline pressure, retain the baseline alone. If reporting both, freeze both before phase 8 and repeat rehearsal. The baseline remains the primary submission.
-
-If the final year is already open, defer ML to later research with fresh unseen data.
+**Proceed to Phase 8** once the rule-based strategy can be reproduced and explained in rehearsal.
 
 ## Phase 8 · Run once and package
 
@@ -133,4 +120,4 @@ Needs phase 7. Freeze the exact code revision or source snapshot, configuration,
 - [ ] Package working code, setup and data instructions, backtest report, short demo and one-page explanation with AI log. Open each file and check that relative links and chart paths work outside the original machine.
 - [ ] Preserve the final output unchanged. Use validation for any live demonstration of code changes.
 
-**Finish when** every submission item in the [brief](../Dumroo-Hackathon-1-Trading-Decision-System.pdf) can be located and reproduced. If time runs short, drop optional experiments and visual polish first. Explicitly disclose any missing requirement.
+**Finish when** every submission item in the [brief](../Dumroo-Hackathon-1-Trading-Decision-System.pdf) can be located and reproduced. If time runs short, drop visual polish first. Explicitly disclose any missing requirement.

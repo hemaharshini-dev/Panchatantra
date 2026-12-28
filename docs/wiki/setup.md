@@ -19,7 +19,7 @@ From the project folder in PowerShell, run this safe preview.
 
 ## Read a setting
 
-In [config.toml](../../config.toml), the heading `[risk]` groups related settings. In `trade_budget = 0.005`, the name on the left is the key and the number on the right is its value. A fraction of 0.005 means 0.5%. Multiply $10,000 by 0.005 to get $50. This records a planned risk allowance. The wallet does not enforce the trading limits yet.
+In [config.toml](../../config.toml), the heading `[risk]` groups related settings. In `trade_budget = 0.005`, the name on the left is the key and the number on the right is its value. A fraction of 0.005 means 0.5%. Multiply $10,000 by 0.005 to get $50. This records a planned risk allowance. The [Phase 4 replay](testing.md) uses this setting to size each purchase.
 
 **Common mistake.** Typing 0.5 would mean 50%, or $5,000. Both numbers are valid fractions, so even a passing configuration check cannot tell which one you intended.
 

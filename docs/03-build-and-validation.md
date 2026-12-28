@@ -15,7 +15,7 @@ Use the [detailed checklist](04-phase-checklist.md) for individual tasks, depend
 | 5. Evidence | Add report.py, benchmark and factor removal runs on development and validation | Ledger reconciles with monthly totals, plots and metrics. Review weak factors and record choices |
 | 6. Release | Freeze configuration, code revision, input hash and experiment log. Run final evaluation once. Package instructions, demo and one-page summary | A second person can reproduce the same trades offline from the same input |
 
-The command-line runner, CSVs, tests and static charts are enough for the baseline. Leave out the dashboard, live feed and extra markets. Consider ML only after the rule-based submission passes rehearsal and before opening the final year.
+The command-line runner, CSVs, tests and static charts are enough for the baseline. Leave out the dashboard, live feed and extra markets. Keep decisions rule-based so each recommendation can be explained from the votes and risk limits.
 
 ## Chronological protocol
 

@@ -11,6 +11,7 @@ def main(argv=None):
     mode = parser.add_mutually_exclusive_group()
     mode.add_argument("--check-data", action="store_true", help="Verify local price history")
     mode.add_argument("--wallet-demo", action="store_true", help="Run synthetic trades")
+    mode.add_argument("--backtest", action="store_true", help="Replay development and save the ledger")
     mode.add_argument("--explain", metavar="YYYY-MM-DD", help="Explain five votes on a published date")
     args = parser.parse_args(argv)
     try:
@@ -24,12 +25,18 @@ def main(argv=None):
 
     start, end = config["windows"][args.split]
     print(f"EUR/USD | {args.split} | {start} to {end}")
-    if args.check_data or args.explain:
+    if args.backtest and args.split != "development":
+        parser.error("Phase 4 backtests are development only")
+    if args.check_data or args.explain or args.backtest:
         from .data import load_prices
         try:
             if args.explain and args.split == "final":
                 parser.error("The final window is reserved for frozen evaluation")
             prices = load_prices(args.split, config=config)
+            if args.backtest:
+                from .backtest import development_demo
+                development_demo(prices, config)
+                return
             if args.explain:
                 from .strategy import preview
                 preview(prices, config, args.explain)

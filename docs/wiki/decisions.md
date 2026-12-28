@@ -54,11 +54,11 @@ Use the invented example in [the tests](../../tests/test_decisions.py). Imagine 
 
 On this date the score is **4/5**. The command shows both possible account states. BUY when holding only dollars, HOLD when already holding euros. These are alternatives, never two consecutive orders. The score counts printed above the example summarize the whole selected window and do not enter any decision.
 
-## Preview of Phase 4 · Risk can override a vote
+## [Phase 4](testing.md) · Risk can override a vote
 
 Imagine $10,000 of equity. A 25% allocation cap limits spending to $2,500. A 0.5% trade risk budget means we plan around a $50 loss. Those limits answer different questions. Including costs, our proposed sizing formula allows about $2,429 for a 2% stop.
 
-At a 1.10 entry reference the stop triggers at 1.078. If the next observation is 1.06, we could lose more than $50. This is **gap risk**. The wallet records excess losses. Automatic exits are planned for Phase 4.
+At a 1.10 entry reference the stop triggers at 1.078. If the next observation is 1.06, we could lose more than $50. This is **gap risk**. The wallet records excess losses. The replay now queues automatic exits.
 
 <details><summary>Try it · Four votes pass and we already own euros. What happens if no risk limit triggers?</summary>
 
